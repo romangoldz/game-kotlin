@@ -22,8 +22,8 @@ class Menu(var game: Game) : Screen {
 
     init {
         val button = TextButton("New game", skin).apply {
-            setSize(1300, 180)
-            setPosition(175, 400f)
+            setSize(1300f, 180f)
+            setPosition(175f, 400f)
             label.setFontScale(3f)
             addListener(object : ClickListener() {
                 override fun clicked(event: InputEvent, x: Float, y: Float) {
