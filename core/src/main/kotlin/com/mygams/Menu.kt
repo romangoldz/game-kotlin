@@ -1,71 +1,84 @@
 package com.mygams
 
 import com.badlogic.gdx.Game
+import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Screen
+import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
+import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
-import com.badlogic.gdx.Gdx
-import com.badlogic.gdx.graphics.Color
-import com.badlogic.gdx.graphics.g2d.BitmapFont
-import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.utils.ScreenUtils
-import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
-
+import com.badlogic.gdx.utils.viewport.ScreenViewport
 
 class Menu(var game: Game) : Screen {
-    private val stage = Stage()
+
+    private val stage = Stage(ScreenViewport())
     private val skin = Skin(Gdx.files.internal("ui/uiskin.json"))
-    private var font = BitmapFont()
-    
+
+    // Генеруємо шрифт один раз у конструкторі (або в show(), якщо хочеш ліниво)
+    private val font: BitmapFont = generateFont()
+    private val smallFont: BitmapFont = generateFont(size = 20)
 
     init {
-        val button = TextButton("New game", skin).apply {
+        // Створюємо стиль на основі кастомного шрифту
+        val buttonStyle = TextButton.TextButtonStyle().apply {
+            font = this@Menu.font
+            fontColor = Color.BLACK
+            downFontColor = Color.DARK_GRAY
+            overFontColor = Color.WHITE
+            // якщо хочеш фон кнопки зі скіна — можна взяти:
+            // up = skin.getDrawable("default-round")
+            // down = skin.getDrawable("default-round-down")
+        }
+
+        val newGameButton = TextButton("New game", buttonStyle).apply {
             setSize(1300f, 180f)
             setPosition(175f, 400f)
-            label.setFontScale(3f)
             addListener(object : ClickListener() {
                 override fun clicked(event: InputEvent, x: Float, y: Float) {
-                    val next = TileMap(game)
-                    dispose()
-                    game.screen = next
+                    // НЕ викликаємо dispose() тут — LibGDX сам викличе hide()
+                    game.screen = TileMap(game)
                 }
             })
         }
-        stage.addActor(button)
-    }
-    
-    init {
-        val button2 = TextButton("Settings", skin).apply {
+        stage.addActor(newGameButton)
+
+        val settingsButton = TextButton("Settings", buttonStyle).apply {
             setSize(1300f, 180f)
             setPosition(175f, 150f)
-            label.setFontScale(3f)
             addListener(object : ClickListener() {
                 override fun clicked(event: InputEvent, x: Float, y: Float) {
-                    val next: UI = UI(game)
-                    dispose()
-                    game.screen = next
+                    game.screen = UI(game)
                 }
             })
         }
-        stage.addActor(button2)
+        stage.addActor(settingsButton)
+    }
+
+    /** Генерує BitmapFont з TTF-файлу. */
+    private fun generateFont(size: Int = 32): BitmapFont {
+        val generator = FreeTypeFontGenerator(Gdx.files.internal("fonts/font_1.ttf"))
+        val parameter = FreeTypeFontGenerator.FreeTypeFontParameter().apply {
+            this.size = size
+            this.color = Color.BLACK
+            this.minFilter = com.badlogic.gdx.graphics.Texture.TextureFilter.Linear
+            this.magFilter = com.badlogic.gdx.graphics.Texture.TextureFilter.Linear
+            // Якщо потрібна кирилиця — обов'язково вкажи символи:
+            // this.characters = FreeTypeFontGenerator.DEFAULT_CHARS +
+            //     "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ" +
+            //     "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
+        }
+        val generated = generator.generateFont(parameter)
+        generator.dispose()
+        return generated
     }
 
     override fun show() {
         Gdx.input.inputProcessor = stage
-        val generator = FreeTypeFontGenerator(Gdx.files.internal("fonts/font_1.ttf"))
-        
-        val parameter = FreeTypeFontGenerator.FreeTypeFontParameter()
-        parameter.size = 32
-        parameter.color = Color.BLACK
-        
-        font = generator.generateFont(parameter)
-        generator.dispose()
-        
-        val style = TextButton.TextButtonStyle()
-        style.font = font
-        style.fontColor = Color.BLACK
     }
 
     override fun hide() {
@@ -91,5 +104,6 @@ class Menu(var game: Game) : Screen {
         stage.dispose()
         skin.dispose()
         font.dispose()
+        smallFont.dispose()
     }
 }
