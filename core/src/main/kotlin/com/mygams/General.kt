@@ -5,6 +5,6 @@ import com.badlogic.gdx.Game
 
 class General : Game() {
     override fun create() {
-        setScreen(TileMap(this))
+        setScreen(Menu(this))
     }
 }
