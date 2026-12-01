@@ -11,7 +11,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion
 class General : ApplicationAdapter() {
     private lateinit var batch: SpriteBatch
     private lateinit var atlas: TextureAtlas
-    private var stateTime: Float? = null
+    private var stateTime: Float = 0f
     lateinit var walkAnim: Animation<TextureRegion>
     private lateinit var currectFrame: TextureRegion
     
@@ -22,14 +22,12 @@ class General : ApplicationAdapter() {
 
         walkAnim = Animation(0.05f, atlas.findRegions("player_run_right"), Animation.PlayMode.LOOP)
         
-        stateTime = 0f
     }
     
     override fun render(delta: Float) {
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-        
+            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
         stateTime += delta
-        currectFrame = walkAnim.getKeyFrame(stateTime, true)
+        currectFrame =     walkAnim.getKeyFrame(stateTime, true)
         batch.begin()
         batch.draw(currectFrame, 100f, 100f)
         batch.end()
