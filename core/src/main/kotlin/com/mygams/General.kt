@@ -25,7 +25,7 @@ class General : ApplicationAdapter() {
     }
     
     override fun render(delta: Float) {
-            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
         stateTime += delta
         currectFrame =     walkAnim.getKeyFrame(stateTime, true)
         batch.begin()
