@@ -24,10 +24,12 @@ class General : ApplicationAdapter() {
         
     }
     
-    override fun render(delta: Float) {
+     override fun render() {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-        stateTime += delta
-        currectFrame =     walkAnim.getKeyFrame(stateTime, true)
+
+        stateTime += Gdx.graphics.deltaTime
+        currectFrame = walkAnim.getKeyFrame(stateTime, true)
+
         batch.begin()
         batch.draw(currectFrame, 100f, 100f)
         batch.end()
