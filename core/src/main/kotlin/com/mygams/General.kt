@@ -20,7 +20,7 @@ class General : ApplicationAdapter() {
         batch = SpriteBatch()
         atlas = TextureAtlas("player/atlas.atlas")
 
-        walkAnim = Animation(0.05f, atlas.findRegions("player_run_right"), Animation.PlayMode.LOOP)
+        walkAnim = Animation(0.15f, atlas.findRegions("player_run_right"), Animation.PlayMode.LOOP)
         
     }
     
