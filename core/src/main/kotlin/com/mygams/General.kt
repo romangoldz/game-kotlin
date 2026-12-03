@@ -9,7 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
 
-class general : ApplicationAdapter() {
+class General : ApplicationAdapter() {
 
     private lateinit var batch: SpriteBatch
     private lateinit var font: BitmapFont
