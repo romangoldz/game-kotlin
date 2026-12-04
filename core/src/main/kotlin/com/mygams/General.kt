@@ -1,80 +1,63 @@
 package com.mygams
-import com.badlogic.gdx.ApplicationListener
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
-import com.badlogic.gdx.graphics.Texture
-import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
-import com.badlogic.gdx.scenes.scene2d.Stage
+import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
-import com.badlogic.gdx.graphics.Pixmap
-import com.badlogic.gdx.graphics.g2d.TextureRegion
 
-class General : ApplicationListener {
+class General : ScreenAdapter() {
 
+    private lateinit var skin: Skin
     private lateinit var stage: Stage
-    private lateinit var font: BitmapFont
-    private lateinit var button: TextButton
 
-    override fun create() {
-        stage = Stage()
+    override fun show() {
+        stage = Stage(ScreenViewport())
+
+        // Завантажуємо Skin
+        skin = Skin(Gdx.files.internal("ui/uiskin.json"))
 
         // Генеруємо шрифт
         val generator = FreeTypeFontGenerator(
             Gdx.files.internal("fonts/font_1.ttf")
         )
 
-        val parameter =
-            FreeTypeFontGenerator.FreeTypeFontParameter().apply {
-                size = 32
-                color = Color.WHITE
-                characters =
-                    FreeTypeFontGenerator.DEFAULT_CHARS +
-                    "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
-                    "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ"
-            }
+        val parameter = FreeTypeFontGenerator.FreeTypeFontParameter()
+        parameter.size = 32
+        parameter.color = Color.WHITE
 
-        font = generator.generateFont(parameter)
+        val font = generator.generateFont(parameter)
         generator.dispose()
 
+        // Додаємо шрифт до Skin
+        skin.add("my-font", font)
+
         // Створюємо стиль кнопки
-        val style = TextButton.TextButtonStyle().apply {
-            this.font = font
-            fontColor = Color.WHITE
-        }
+        val buttonStyle = TextButton.TextButtonStyle(
+            skin.get("default", TextButton.TextButtonStyle::class.java)
+        )
+
+        buttonStyle.font = skin.getFont("my-font")
 
         // Створюємо кнопку
-        button = TextButton("Почати гру", style)
+        val button = TextButton("START GAME", buttonStyle)
 
         button.setSize(250f, 70f)
-        button.setPosition(100f, 200f)
+        button.setPosition(100f, 100f)
 
         stage.addActor(button)
 
         Gdx.input.inputProcessor = stage
     }
 
-    override fun render() {
-        stage.act(Gdx.graphics.deltaTime)
+    override fun render(delta: Float) {
+        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f)
+
+        stage.act(delta)
         stage.draw()
     }
 
     override fun dispose() {
         stage.dispose()
-        font.dispose()
-    }
-
-    override fun resize(width: Int, height: Int) {
-        TODO("Not yet implemented")
-    }
-
-    override fun pause() {
-        TODO("Not yet implemented")
-    }
-
-    override fun resume() {
-        TODO("Not yet implemented")
+        skin.dispose()
     }
 }
