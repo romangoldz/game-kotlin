@@ -1,74 +1,67 @@
 package com.mygams
-
-import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
-import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.Texture
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
+import com.badlogic.gdx.scenes.scene2d.Stage
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
+import com.badlogic.gdx.graphics.Pixmap
+import com.badlogic.gdx.graphics.g2d.TextureRegion
 
-class General : ApplicationAdapter() {
+class General {
 
-    private lateinit var batch: SpriteBatch
+    private lateinit var stage: Stage
     private lateinit var font: BitmapFont
-    private lateinit var generator: FreeTypeFontGenerator
+    private lateinit var button: TextButton
 
-    override fun create() {
-        batch = SpriteBatch()
+    fun create() {
+        stage = Stage()
 
-        // Завантажуємо власний TTF шрифт
-        generator = FreeTypeFontGenerator(
+        // Генеруємо шрифт
+        val generator = FreeTypeFontGenerator(
             Gdx.files.internal("fonts/font_1.ttf")
         )
 
-        // Налаштування шрифту
-        val parameter = FreeTypeFontGenerator.FreeTypeFontParameter()
+        val parameter =
+            FreeTypeFontGenerator.FreeTypeFontParameter().apply {
+                size = 32
+                color = Color.WHITE
+                characters =
+                    FreeTypeFontGenerator.DEFAULT_CHARS +
+                    "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
+                    "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ"
+            }
 
-        parameter.size = 32
-        parameter.color = Color.WHITE
-
-        // Підтримка української кирилиці
-        parameter.characters =
-            FreeTypeFontGenerator.DEFAULT_CHARS + "іїєґІЇЄҐ"
-
-        // Згладжування
-        parameter.minFilter = Texture.TextureFilter.Linear
-        parameter.magFilter = Texture.TextureFilter.Linear
-
-        // Генеруємо BitmapFont
         font = generator.generateFont(parameter)
-
-        // Генератор більше не потрібен
         generator.dispose()
+
+        // Створюємо стиль кнопки
+        val style = TextButton.TextButtonStyle().apply {
+            this.font = font
+            fontColor = Color.WHITE
+        }
+
+        // Створюємо кнопку
+        button = TextButton("Почати гру", style)
+
+        button.setSize(250f, 70f)
+        button.setPosition(100f, 200f)
+
+        stage.addActor(button)
+
+        Gdx.input.inputProcessor = stage
     }
 
-    override fun render() {
-        Gdx.gl.glClearColor(0.1f, 0.1f, 0.15f, 1f)
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-
-        batch.begin()
-
-        font.draw(
-            batch,
-            "Привіт, Україно!",
-            100f,
-            300f
-        )
-
-        font.draw(
-            batch,
-            "Це мій власний шрифт у LibGDX",
-            100f,
-            250f
-        )
-
-        batch.end()
+    fun render() {
+        stage.act(Gdx.graphics.deltaTime)
+        stage.draw()
     }
 
-    override fun dispose() {
+    fun dispose() {
+        stage.dispose()
         font.dispose()
-        batch.dispose()
     }
 }
