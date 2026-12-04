@@ -1,4 +1,5 @@
 package com.mygams
+import com.badlogic.gdx.ApplicationListener
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.Texture
@@ -11,13 +12,13 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.g2d.TextureRegion
 
-class General {
+class General : ApplicationListener {
 
     private lateinit var stage: Stage
     private lateinit var font: BitmapFont
     private lateinit var button: TextButton
 
-    fun create() {
+    override fun create() {
         stage = Stage()
 
         // Генеруємо шрифт
@@ -55,13 +56,25 @@ class General {
         Gdx.input.inputProcessor = stage
     }
 
-    fun render() {
+    override fun render() {
         stage.act(Gdx.graphics.deltaTime)
         stage.draw()
     }
 
-    fun dispose() {
+    override fun dispose() {
         stage.dispose()
         font.dispose()
+    }
+
+    override fun resize(width: Int, height: Int) {
+        TODO("Not yet implemented")
+    }
+
+    override fun pause() {
+        TODO("Not yet implemented")
+    }
+
+    override fun resume() {
+        TODO("Not yet implemented")
     }
 }
