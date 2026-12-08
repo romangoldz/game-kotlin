@@ -4,10 +4,24 @@ eclipse.project.name = appName + '-core'
 dependencies {
     api "com.badlogicgames.gdx:gdx:$gdxVersion"
     api "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+   api "io.github.quillraven.libktx:ktx-app:$ktxVersion"
 
-    // FreeType для власних шрифтів .ttf
-    api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    // Graphics utilities
+   api "io.github.quillraven.libktx:ktx-graphics:$ktxVersion"
 
+    // Math extensions
+   api "io.github.quillraven.libktx:ktx-math:$ktxVersion"
+
+    // Asset management
+   api "io.github.quillraven.libktx:ktx-assets:$ktxVersion"
+
+    // Logging
+   api "io.github.quillraven.libktx:ktx-log:$ktxVersion"
+
+    // Scene2D DSL
+   api "io.github.quillraven.libktx:ktx-scene2d:$ktxVersion
+
+    
     if(enableGraalNative == 'true') {
         implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
     }
