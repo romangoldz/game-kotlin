@@ -1,0 +1,30 @@
+{
+  /* 1. Сначала объявляем цвета, если надо (можно и в RGB-формате) */
+  "com.badlogic.gdx.graphics.Color": {
+    "btn-normal": { "r": 0.2, "g": 0.6, "b": 0.8, "a": 1.0 },
+    "btn-pressed": { "r": 0.1, "g": 0.4, "b": 0.6, "a": 1.0 }
+  },
+
+  /* 2. Создаем цветные фоны (драублы) из этих цветов */
+  "com.badlogic.gdx.scenes.scene2d.utils.ColorDrawable": {
+    "button-up": { "color": "btn-normal" },
+    "button-down": { "color": "btn-pressed" }
+  },
+
+  /* 3. Твой кастомный шрифт, как мы и делали */
+  "com.badlogic.gdx.graphics.g2d.BitmapFont": {
+    "my-custom-font": {
+      "file": "fonts/font_1.ttf",
+      "scaledSize": 28
+    }
+  },
+
+  /* 4. Ну и собираем всё в кучу для кнопки */
+  "com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle": {
+    "default": {
+      "font": "my-custom-font",
+      "up": "button-up",
+      "down": "button-down"
+    }
+  }
+}

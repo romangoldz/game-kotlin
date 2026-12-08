@@ -9,47 +9,24 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.utils.viewport.ScreenViewport
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeSkin
 
 class MainScreen : ScreenAdapter() {
 
     private lateinit var skin: Skin
     private lateinit var stage: Stage
+    private lateinit var button: TextButton
 
     override fun show() {
         stage = Stage(ScreenViewport())
 
-        skin = Skin()
+        skin = FreeTypeSkin(Gdx.files.internal("fonts/skin.json"))
 
-        // Генеруємо шрифт
-        val generator = FreeTypeFontGenerator(
-            Gdx.files.internal("fonts/font_1.ttf")
-        )
-
-        val parameter = FreeTypeFontGenerator.FreeTypeFontParameter()
-        parameter.size = 32
-        parameter.color = Color.WHITE
-
-        val font = generator.generateFont(parameter)
-        generator.dispose()
-
-        skin.add("my-font", font)
-
-        // Стиль кнопки
-        val buttonStyle = TextButton.TextButtonStyle()
-        buttonStyle.font = skin.getFont("my-font")
-        buttonStyle.fontColor = Color.WHITE
-
-        skin.add("main-button", buttonStyle)
-
-        // Кнопка
-        val button = TextButton("PLAY GAME", skin, "main-button")
-
-        button.setSize(250f, 70f)
-        button.setPosition(
-            Gdx.graphics.width / 2f - 125f,
-            Gdx.graphics.height / 2f - 35f
-        )
-
+        button = TextButton("Жми блять", skin)
+        button.setSize(200f, 60,)
+        button.setPosition(400f, 200f)
+        
+        
         stage.addActor(button)
 
         Gdx.input.inputProcessor = stage
