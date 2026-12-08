@@ -19,7 +19,7 @@ dependencies {
    api "io.github.quillraven.libktx:ktx-log:$ktxVersion"
 
     // Scene2D DSL
-   api "io.github.quillraven.libktx:ktx-scene2d:$ktxVersion
+   api "io.github.quillraven.libktx:ktx-scene2d:$ktxVersion"
 
     
     if(enableGraalNative == 'true') {
